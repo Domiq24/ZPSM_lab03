@@ -5,41 +5,27 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { Text, View, TouchableOpacity } from 'react-native';
+import react, { useState } from 'react';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const [isVisible, setVisible] = useState(false);
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View
+        style={{
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+        }}
+    >
+      <Text>Zadanie 2</Text>
+      <TouchableOpacity onPress={() => {setVisible(!isVisible)}}>
+        <Text>{isVisible ? "Ukryj" : "Pokaż"}</Text>
+      </TouchableOpacity>
+      {isVisible && <Text>Dominik Polityło</Text>}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
